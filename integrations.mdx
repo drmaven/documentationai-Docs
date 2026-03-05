@@ -1,0 +1,177 @@
+---
+title: Integrations and Extensions
+description: Learn how to connect Atriabyte Digital with third-party tools to automate workflows and enhance your documentation ecosystem.
+---
+
+## Overview
+
+Atriabyte Digital supports seamless integrations with version control systems, content management systems, webhooks, and custom APIs. These connections enable automated documentation updates, version syncing, and workflow automation. Start by reviewing available options and follow the setup guides for your preferred tools.
+
+<Callout kind="info">
+Review your Atriabyte Digital plan to ensure integration features are enabled. Contact support if needed.
+</Callout>
+
+## Git Version Control Integration
+
+Connect your Git repositories to automatically sync documentation changes. Push updates to your repo, and Atriabyte Digital rebuilds your docs site.
+
+<Steps>
+  <Step title="Create Repository Webhook" icon="git-branch">
+    In your Git provider dashboard, add a webhook pointing to your Atriabyte Digital sync URL.
+  </Step>
+  <Step title="Configure Events" icon="zap">
+    Select events like `push` and `pull_request` to trigger builds.
+  </Step>
+  <Step title="Test Connection" icon="play">
+    Push a commit and verify docs update in your dashboard.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="GitHub,GitLab">
+````javascript
+// GitHub Webhook Payload Example
+{
+  "ref": "refs/heads/main",
+  "repository": {
+    "full_name": "your-org/docs"
+  },
+  "pusher": {
+    "name": "user"
+  }
+}
+````
+
+````javascript
+// GitLab Webhook Payload Example
+{
+  "ref": "refs/heads/main",
+  "project": {
+    "path_with_namespace": "your-group/docs"
+  },
+  "user_name": "user"
+}
+````
+</CodeGroup>
+
+## CMS Connections
+
+Integrate with popular CMS platforms to pull content dynamically into your docs.
+
+<Tabs>
+  <Tab title="WordPress" icon="wordpress">
+    Use the Atriabyte Digital WordPress plugin or REST API.
+
+    <ParamField path="posts" param-type="array" required="true">
+      Array of blog posts to sync.
+    </ParamField>
+
+    ```bash
+    curl -H "Authorization: Bearer YOUR_API_KEY" \
+         https://api.example.com/cms/wordpress/sync
+    ```
+  </Tab>
+  <Tab title="Contentful" icon="database">
+    Set up a Contentful app with webhooks.
+
+    ```javascript
+    const contentful = require('contentful');
+    const client = contentful.createClient({
+      space: 'YOUR_SPACE_ID',
+      accessToken: 'YOUR_ACCESS_TOKEN'
+    });
+    ```
+  </Tab>
+</Tabs>
+
+## Webhooks for Automation
+
+Webhooks allow external services to notify Atriabyte Digital of events, triggering builds or updates.
+
+Configure a webhook endpoint at `https://api.example.com/v1/webhooks`.
+
+<Request tabs="cURL,JavaScript" show-lines="true">
+````bash
+curl -X POST https://api.example.com/v1/webhooks \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_WEBHOOK_TOKEN" \
+  -d '{
+    "event": "content.updated",
+    "payload": {"doc_id": "123"}
+  }'
+````
+
+````javascript
+fetch('https://api.example.com/v1/webhooks', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer YOUR_WEBHOOK_TOKEN'
+  },
+  body: JSON.stringify({
+    event: 'content.updated',
+    payload: { doc_id: '123' }
+  })
+});
+````
+</Request>
+
+<Response tabs="200,400">
+```json
+{
+  "status": "success",
+  "webhook_id": "wh_456",
+  "message": "Build triggered"
+}
+```
+
+```json
+{
+  "status": "error",
+  "message": "Invalid token"
+}
+```
+</Response>
+
+## API Access for Custom Integrations
+
+Build custom solutions using the Atriabyte Digital REST API. Authenticate with `YOUR_API_KEY`.
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token: `Bearer YOUR_API_KEY`.
+</ParamField>
+
+<ParamField query="project_id" param-type="string" required="false">
+  Filter by project ID.
+</ParamField>
+
+## Popular Third-Party Apps
+
+Discover ready-to-use integrations.
+
+<Columns cols={3}>
+  <Card title="Slack Notifications" icon="message-circle" href="https://slack.com" target="_blank">
+    Get build alerts in your Slack channel.
+  </Card>
+  <Card title="Zapier" icon="zap" href="https://zapier.com" target="_blank">
+    Automate workflows with 5000+ apps.
+  </Card>
+  <Card title="Netlify" icon="cloud" href="https://netlify.com" target="_blank">
+    Deploy docs sites with CI/CD.
+  </Card>
+</Columns>
+
+<Expandable title="Advanced Webhook Security" default-open="false">
+Enable HMAC signatures for webhook verification.
+
+```javascript
+const crypto = require('crypto');
+const signature = crypto
+  .createHmac('sha256', 'YOUR_WEBHOOK_SECRET')
+  .update(payload)
+  .digest('hex');
+```
+</Expandable>
+
+<Callout kind="tip">
+Explore the [API reference](/authentication) for full endpoint details and start building today.
+</Callout>

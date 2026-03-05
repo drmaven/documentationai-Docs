@@ -1,0 +1,150 @@
+---
+title: Core Features
+description: Explore the main capabilities of Atriabyte Digital to streamline your documentation workflow and enhance team productivity.
+---
+
+## Overview
+
+Atriabyte Digital provides essential tools for creating, managing, and sharing project documentation. You can build structured knowledge bases, track changes over time, and collaborate seamlessly with your team. These features help you maintain accurate, up-to-date docs without the complexity of traditional tools.
+
+<Callout kind="tip">
+Start by creating your first document to experience these features in action.
+</Callout>
+
+## Key Features
+
+Discover the core capabilities through these highlighted areas:
+
+<Columns cols={2}>
+  <Card title="Document Creation & Editing" icon="edit-3" href="#document-creation">
+    Rich text editor with markdown support for fast content creation.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#version-control">
+    Track changes and revert to previous versions effortlessly.
+  </Card>
+  <Card title="Search & Tagging" icon="search" href="#search-tagging">
+    Quickly find content using powerful search and organized tags.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Real-time editing and comments for team workflows.
+  </Card>
+  <Card title="Export Options" icon="download" href="#exports">
+    Share docs in multiple formats for any audience.
+  </Card>
+</Columns>
+
+## Document Creation and Editing
+
+Create new documents from templates or start blank. The intuitive editor supports markdown, headings, lists, and embeds.
+
+<Steps>
+  <Step title="Create Document" icon="plus">
+    Navigate to your workspace and select `New Document`.
+  </Step>
+  <Step title="Edit Content" icon="edit">
+    Use the WYSIWYG editor or switch to markdown view.
+
+````markdown
+# Project Overview
+
+## Getting Started
+
+- Install dependencies
+- Configure settings
+````
+
+  </Step>
+  <Step title="Publish" icon="eye">
+    Preview and publish to make it live.
+  </Step>
+</Steps>
+
+## Version Control and History Tracking
+
+Every edit creates a new version. View diffs, restore old versions, or compare changes.
+
+```mermaid
+graph TD
+    A[New Edit] --> B[Auto-Save Version]
+    B --> C[View History]
+    C --> D[Compare/Revert]
+    D --> A
+```
+
+<Expandable title="Advanced Version Management" default-open="false">
+  Use branches for experimental changes:
+
+  <Tabs>
+    <Tab title="CLI" icon="terminal">
+````bash
+atriabyte branch create feature-branch
+atriabyte commit -m "Add new section"
+````
+    </Tab>
+    <Tab title="UI" icon="mouse-pointer">
+      Click the history icon and select `Create Branch`.
+    </Tab>
+  </Tabs>
+</Expandable>
+
+## Search and Tagging Functionalities
+
+Full-text search across all documents. Add tags like `api`, `tutorial` for organization.
+
+| Feature | Description | Example Tags |
+|---------|-------------|--------------|
+| Global Search | Finds matches in titles and content | `search:query` |
+| Tag Filters | Narrow results by labels | `feature`, `bugfix` |
+| Saved Searches | Bookmark frequent queries | Custom sets |
+
+<Callout kind="info">
+Combine search with tags for precise results, e.g., `auth > 2 users`.
+</Callout>
+
+## Collaboration Features
+
+Invite team members for real-time editing and threaded comments.
+
+<Tabs>
+  <Tab title="Real-time Editing" icon="activity">
+    Multiple users edit simultaneously with live cursors.
+  </Tab>
+  <Tab title="Comments" icon="message-circle">
+    Add inline comments without altering content.
+
+````markdown
+This section needs examples. @[teammate]: Can you add code snippets?
+````
+
+  </Tab>
+</Tabs>
+
+## Export Options for Sharing
+
+Export to PDF, HTML, Markdown, or JSON for external sharing.
+
+<CodeGroup tabs="Markdown,PDF,HTML">
+```markdown
+# Exported Doc
+Content here.
+```
+```bash
+atriabyte export doc-id --format=pdf --output=./docs.pdf
+```
+```html
+<!DOCTYPE html>
+<html>
+<head><title>Exported</title></head>
+<body><!-- Content --></body>
+</html>
+```
+</CodeGroup>
+
+<Columns cols={2}>
+  <Card title="Next: Quickstart" icon="rocket" href="/quickstart">
+    Set up your first workspace.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your docs.
+  </Card>
+</Columns>

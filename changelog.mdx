@@ -1,0 +1,129 @@
+---
+title: Changelog
+description: Track the latest updates, improvements, and fixes in Atriabyte Digital to stay informed about new features and changes.
+---
+
+## Recent Releases
+
+Stay up to date with the latest enhancements in Atriabyte Digital. You can review release notes below, including new features, bug fixes, and migration guidance. We release updates regularly to improve your documentation experience.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Added real-time collaboration for shared documentation spaces, allowing multiple users to edit simultaneously.
+- Introduced advanced search with filters for tags, dates, and content types.
+- New export options including PDF and Markdown bundles for entire projects.
+
+## Improvements
+
+- Enhanced performance for large documentation sites, reducing load times by up to 40%.
+- Improved mobile responsiveness for better viewing on all devices.
+
+## Bug Fixes
+
+- Fixed issue where embedded images failed to load in preview mode.
+- Resolved synchronization errors during offline edits.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Dark mode support with automatic detection based on system preferences.
+- Integrated version history with diff viewer for tracking changes.
+- Customizable themes using your brand colors, like `#1863DC`.
+
+## Improvements
+
+- Streamlined onboarding with interactive tutorials.
+- Better keyboard navigation for faster editing.
+
+## Bug Fixes
+
+- Corrected table rendering issues in exported documents.
+- Fixed drag-and-drop reordering for sidebar navigation.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## Initial Release
+
+- Core documentation editor with rich text and Markdown support.
+- Project organization with folders and tagging system.
+- API integration for embedding external content.
+
+## Breaking Changes
+
+- Updated configuration format from JSON to YAML for better readability.
+
+</Update>
+
+<Callout kind="alert" title="Breaking Changes in v1.2.0">
+If you rely on legacy configuration files, migrate to the new YAML format. Review your `{config.json}` files and convert them using our migration tool.
+</Callout>
+
+## Upgrading Atriabyte Digital
+
+Follow these steps to upgrade safely and take advantage of the latest features.
+
+<Steps>
+  <Step title="Backup Your Data" icon="database">
+    Export all projects to avoid data loss.
+    
+    ```
+    atriabyte export --all-projects backup.zip
+    ```
+  </Step>
+  <Step title="Update CLI" icon="download">
+    Install the latest version.
+    
+````bash
+npm install -g @atriabyte/cli@latest
+````
+    
+  </Step>
+  <Step title="Run Migration" icon="settings">
+    Apply any required migrations.
+    
+    ```
+    atriabyte migrate --version 1.2.0
+    ```
+  </Step>
+  <Step title="Verify" icon="check-circle">
+    Test your documentation sites to ensure everything works.
+  </Step>
+</Steps>
+
+## Upcoming Features
+
+<Columns cols={3}>
+  <Card title="AI Assistance" icon="bot" href="#">
+    Automated content generation and suggestions coming soon.
+  </Card>
+  <Card title="Advanced Analytics" icon="bar-chart-3" href="#">
+    Track viewer engagement and popular pages.
+  </Card>
+  <Card title="Webhook Support" icon="zap" href="#">
+    Integrate with external services for notifications.
+  </Card>
+</Columns>
+
+<Expandable title="How to Enable Beta Features" default-open="false">
+  You can opt into beta features via your account settings at `https://dashboard.atriabyte.com/settings`.
+  
+  ```
+  {
+    "beta_features": {
+      "ai_assist": true,
+      "analytics": true
+    }
+  }
+  ```
+</Expandable>
+
+<Callout kind="tip">
+Subscribe to our newsletter or watch the GitHub repository for announcements on future releases.
+</Callout>
